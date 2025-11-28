@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nanny Crew — Trained Childcare Professionals</title>
+  <meta name="description" content="Nanny Crew — medically-trained, background-verified nannies on payroll. Paediatrician-led training, replacement guarantee." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#FCFBF9;
+      --accent:#2E496C; /* deep blue */
+      --muted:#6B7280;
+      --soft:#F6F8FA;
+      --peach:#FFD8CC;
+      --radius:14px;
+      --card-shadow: 0 8px 30px rgba(46,73,108,0.08);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:var(--bg);
+      color:#0f1724;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    .container{max-width:1100px;margin:0 auto;padding:28px;}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
+    .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+    .logo-wrap{width:64px;height:64px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#ffffff;box-shadow:var(--card-shadow)}
+    .brand h1{font-family: 'Nunito', sans-serif;margin:0;font-weight:800;font-size:20px;letter-spacing:0.2px}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-weight:600}
+    .cta{background:var(--accent);color:white;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}
+    .hero{display:grid;grid-template-columns:1fr 430px;gap:36px;align-items:center;margin-top:28px}
+    @media (max-width:880px){.hero{grid-template-columns:1fr;}.logo-wrap{width:56px;height:56px}}
+    
+    .hero-left h2{font-family:'Nunito',sans-serif;font-size:34px;margin:0 0 12px 0;color:var(--accent)}
+    .hero-left p.lead{color:var(--muted);margin:0 0 18px;font-size:16px}
+    .buttons{display:flex;gap:12px;margin-top:18px}
+    .btn-outline{border:1px solid var(--accent);color:var(--accent);padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+    .card{background:#fff;padding:18px;border-radius:14px;box-shadow:var(--card-shadow)}
+    .stat-grid{display:flex;gap:12px;margin-top:18px}
+    .stat{flex:1;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff);text-align:center}
+    .stat strong{display:block;font-size:20px;color:var(--accent)}
+    .stat span{font-size:13px;color:var(--muted)}
+
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:36px 0}
+    @media (max-width:880px){.features{grid-template-columns:1fr}}
+    .feature{background:white;padding:18px;border-radius:12px;box-shadow:var(--card-shadow);display:flex;gap:12px;align-items:flex-start}
+    .feature .ico{width:46px;height:46px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--accent)}
+    .feature h3{margin:0;font-size:16px}
+    .feature p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    /* Services */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media (max-width:880px){.services{grid-template-columns:1fr}}
+    .service{background:linear-gradient(180deg,#fff,#fff);padding:20px;border-radius:12px;box-shadow:var(--card-shadow)}
+    .service h4{margin:0 0 8px 0;color:var(--accent)}
+    .price{font-weight:800;font-size:18px;color:var(--accent)}
+
+    /* Training section */
+    .training{display:flex;gap:18px;align-items:center;margin-top:28px}
+    .training .training-card{flex:1;background:#fff;padding:18px;border-radius:12px;box-shadow:var(--card-shadow)}
+
+    /* Testimonials */
+    .testimonials{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media (max-width:880px){.testimonials{grid-template-columns:1fr}}
+    .test{background:#fff;padding:16px;border-radius:12px;box-shadow:var(--card-shadow)}
+
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1fr 360px;gap:18px;margin:36px 0}
+    @media (max-width:880px){.contact{grid-template-columns:1fr}}
+    form label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+    input, textarea, select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ee;font-size:14px}
+    .submit{background:var(--accent);color:white;padding:12px 16px;border-radius:10px;border:none;font-weight:700;margin-top:10px;cursor:pointer}
+
+    footer{padding:24px 0;border-top:1px solid #f0f2f4;margin-top:40px;color:var(--muted);font-size:14px;text-align:center}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* Utilities */
+    .muted{color:var(--muted)}
+    .center{display:flex;align-items:center;justify-content:center}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--peach);font-weight:700;color:var(--accent);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo-wrap" aria-hidden="true">
+          <!-- Inline NC monogram SVG (mom + child) -->
+          <svg width="46" height="46" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nanny Crew logo">
+            <!-- Mom/head -->
+            <path d="M38 28c0 7.7-6.3 14-14 14S10 35.7 10 28 16.3 14 24 14s14 6.3 14 14z" fill="#2E496C" />
+            <!-- Stylized N -->
+            <path d="M30 66c4-6 18-34 41-14 12 12 12 28 6 38-12 22-64 10-64-24z" fill="#2E496C" opacity="0.06"/>
+            <!-- Mom torso + arm shaping into N -->
+            <path d="M28 82c0-12 0-36 40-36" stroke="#2E496C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- C shaping around baby -->
+            <path d="M86 64c-10-8-24 0-24 12 0 10 12 18 24 14" stroke="#2E496C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- baby head -->
+            <circle cx="70" cy="76" r="8" fill="#2E496C" />
+          </svg>
+        </div>
+        <div>
+          <h1>Nanny Crew</h1>
+          <p>Paediatrician-trained nannies • Background verified</p>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#training">Training</a>
+        <a href="#contact" class="cta">Book a Consultation</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-left">
+          <span class="pill">Paediatrician-led • Payroll nannies</span>
+          <h2 id="hero-heading">Medically trained, professional nannies — delivered to your home.</h2>
+          <p class="lead">Nanny Crew hires nannies on payroll, trains them with paediatricians, and provides reliable childcare with guaranteed replacements. Trusted by modern families in metro cities.</p>
+
+          <div class="buttons">
+            <a class="cta" href="#contact">Get a Consultation</a>
+            <a class="btn-outline" href="#services">View Services</a>
+          </div>
+
+          <div class="stat-grid" role="list" aria-hidden="true">
+            <div class="stat">
+              <strong>97%</strong>
+              <span>Retention rate</span>
+            </div>
+            <div class="stat">
+              <strong>120+</strong>
+              <span>Families cared for</span>
+            </div>
+            <div class="stat">
+              <strong>8,000+</strong>
+              <span>Hours of training delivered</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right card: quick booking / trust card -->
+        <aside>
+          <div class="card" role="region" aria-label="Quick consult">
+            <h3 style="margin:0 0 8px 0;color:var(--accent)">Quick Consult</h3>
+            <p class="muted" style="margin:0 0 14px">Tell us your needs and we'll call you within one business day.</p>
+            <form id="quickForm" onsubmit="event.preventDefault(); alert('Thanks — we will contact you soon!');">
+              <label for="qname">Name</label>
+              <input id="qname" name="name" type="text" placeholder="Your name" required>
+              <label for="qphone" style="margin-top:8px">Phone</label>
+              <input id="qphone" name="phone" type="tel" placeholder="+91 9XXXXXXXXX" required>
+              <label for="qcity" style="margin-top:8px">City</label>
+              <select id="qcity" name="city" required>
+                <option value="">Select city</option>
+                <option>Mumbai</option>
+                <option>Delhi NCR</option>
+                <option>Bengaluru</option>
+                <option>Hyderabad</option>
+                <option>Chennai</option>
+              </select>
+
+              <button class="submit" type="submit">Request Callback</button>
+            </form>
+            <div style="margin-top:12px;font-size:13px;color:var(--muted)"><strong>Guarantee:</strong> Replacement within 72 hours.</div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Features -->
+      <section aria-labelledby="why-heading">
+        <h2 id="why-heading" style="margin-top:34px;font-size:20px;color:var(--accent)">Why families love Nanny Crew</h2>
+        <div class="features" role="list">
+          <div class="feature" role="listitem">
+            <div class="ico">🩺</div>
+            <div>
+              <h3>Paediatrician-led training</h3>
+              <p>Monthly workshops + certification. Practical newborn care, emergency handling and developmental guidance.</p>
+            </div>
+          </div>
+
+          <div class="feature" role="listitem">
+            <div class="ico">🛂</div>
+            <div>
+              <h3>Background verified</h3>
+              <p>Aadhaar, police verification, employer references and ID cards for every nanny.</p>
+            </div>
+          </div>
+
+          <div class="feature" role="listitem">
+            <div class="ico">🤝</div>
+            <div>
+              <h3>Payroll model</h3>
+              <p>Nannies on our payroll reduce attrition and guarantee continuity for families.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services / Pricing -->
+      <section id="services" aria-labelledby="services-heading">
+        <h2 id="services-heading" style="margin-top:10px;font-size:20px;color:var(--accent)">Services & Pricing</h2>
+        <div class="services" role="list">
+          <div class="service" role="listitem">
+            <h4>Day Nanny (8–10 hrs)</h4>
+            <div class="price">₹32,000 / month</div>
+            <p class="muted">Trusted daytime care, feeding, supervised naps, light baby housekeeping.</p>
+          </div>
+
+          <div class="service" role="listitem">
+            <h4>Night Nanny (overnight)</h4>
+            <div class="price">₹44,000 / month</div>
+            <p class="muted">Specialized sleep support & nighttime feed handling for newborns.</p>
+          </div>
+
+          <div class="service" role="listitem">
+            <h4>24-hour Nanny</h4>
+            <div class="price">₹58,000 / month</div>
+            <p class="muted">Full support including night shifts; best for newborn parents and recovery support.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Training -->
+      <section id="training" aria-labelledby="train-heading" class="training">
+        <div class="training-card">
+          <h3 id="train-heading" style="margin:0 0 8px 0;color:var(--accent)">Training & Certification</h3>
+          <p class="muted">Each nanny undergoes a structured training program designed with paediatricians and neonatal nurses. Topics include: breastfeeding support, safe sleep practices, choking & CPR (basic), infection control, developmental milestones, and parent communication.</p>
+          <ul style="margin-top:12px;color:var(--muted)">
+            <li>4-week onboarding + monthly refreshers</li>
+            <li>Practical simulations & supervised home trials</li>
+            <li>Certificate issued after assessment</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4 style="margin-top:0">Paediatrician Partner</h4>
+          <p class="muted">We partner with paediatricians for curriculum, case reviews and an on-call advice line for parents (subscription add-on).</p>
+          <div style="margin-top:12px;text-align:right">
+            <a class="btn-outline" href="#contact">Request training partnership</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section aria-labelledby="test-heading">
+        <h2 id="test-heading" style="margin-top:34px;font-size:20px;color:var(--accent)">What parents say</h2>
+        <div class="testimonials" role="list">
+          <div class="test" role="listitem">
+            <p style="margin:0 0 8px"><strong>“Nanny Crew's night nanny saved our sanity. Trained, kind and dependable.”</strong></p>
+            <p class="muted" style="margin:0">— Priya, Mumbai</p>
+          </div>
+          <div class="test" role="listitem">
+            <p style="margin:0 0 8px"><strong>“We loved the training focus — the nanny knew what to do and explained everything.”</strong></p>
+            <p class="muted" style="margin:0">— Vikram, Bengaluru</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" aria-labelledby="contact-heading" class="contact">
+        <div>
+          <h2 id="contact-heading" style="color:var(--accent)">Book a consultation</h2>
+          <p class="muted">Leave your details and we'll arrange a free 20-minute consultation with a childcare specialist.</p>
+
+          <form id="contactForm" onsubmit="handleContact(event)">
+            <label for="name">Full name</label>
+            <input id="name" name="name" required placeholder="Your full name">
+
+            <label for="phone" style="margin-top:8px">Phone</label>
+            <input id="phone" name="phone" type="tel" required placeholder="+91 9XXXXXXXXX">
+
+            <label for="email" style="margin-top:8px">Email (optional)</label>
+            <input id="email" name="email" type="email" placeholder="name@example.com">
+
+            <label for="city" style="margin-top:8px">City</label>
+            <input id="city" name="city" required placeholder="City">
+
+            <label for="message" style="margin-top:8px">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Age of baby, services needed, preferred start date"></textarea>
+
+            <button class="submit" type="submit">Request Consultation</button>
+          </form>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h4 style="margin-top:0">Need immediate help?</h4>
+            <p class="muted">Call our local support line for emergency guidance & nanny replacement.</p>
+            <div style="margin-top:12px">
+              <strong>Support:</strong> <a href="tel:+911234567890" style="color:var(--accent);text-decoration:none">+91 12345 67890</a>
+            </div>
+            <hr style="margin:14px 0;border:none;border-top:1px solid #f0f2f4">
+            <p class="small">We operate in major metros. For expansion requests, email <a href="mailto:hello@nannycrew.example">hello@nannycrew.example</a></p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <div style="max-width:900px;margin:0 auto">
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px">
+          <div style="width:36px;height:36px;border-radius:8px;background:white;display:flex;align-items:center;justify-content:center;box-shadow:var(--card-shadow)">
+            <!-- small logo -->
+            <svg width="22" height="22" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M38 28c0 7.7-6.3 14-14 14S10 35.7 10 28 16.3 14 24 14s14 6.3 14 14z" fill="#2E496C" />
+              <path d="M28 82c0-12 0-36 40-36" stroke="#2E496C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M86 64c-10-8-24 0-24 12 0 10 12 18 24 14" stroke="#2E496C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="70" cy="76" r="6" fill="#2E496C" />
+            </svg>
+          </div>
+          <div>
+            <div style="font-weight:800">Nanny Crew</div>
+            <div class="small">Paediatrician-trained nannies • Replacement guarantee</div>
+          </div>
+        </div>
+
+        <div style="color:var(--muted)">© <span id="year"></span> Nanny Crew. All rights reserved.</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function handleContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const city = document.getElementById('city').value.trim();
+      if(!name || !phone || !city){ alert('Please fill required fields.'); return; }
+      // For demo: show a friendly confirmation. Replace with actual form submission or API call.
+      alert('Thanks, ' + name + '! We received your request and will contact you on ' + phone + '.');
+      e.target.reset();
+      // Optionally scroll to top or show UI confirmation.
+    }
+
+    // small quick form demonstration
+    document.getElementById('quickForm').addEventListener('submit', function(ev){
+      ev.preventDefault();
+      const qname = document.getElementById('qname').value.trim();
+      alert('Thanks ' + qname + '! We will call you within one business day.');
+      ev.target.reset();
+    });
+  </script>
+</body>
+</html>
